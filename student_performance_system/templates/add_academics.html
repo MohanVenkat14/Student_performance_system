@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Add Academic Details</h3>
+
+<form method="post" class="card p-4 shadow w-50">
+
+    <p><b>Roll Number:</b> {{ roll_no }}</p>
+
+    <div class="mb-2">
+        <label>Sem 1 GPA</label>
+        <input type="number" step="0.01" name="sem1" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 2 GPA</label>
+        <input type="number" step="0.01" name="sem2" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 3 GPA</label>
+        <input type="number" step="0.01" name="sem3" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 4 GPA</label>
+        <input type="number" step="0.01" name="sem4" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 5 GPA</label>
+        <input type="number" step="0.01" name="sem5" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 6 GPA</label>
+        <input type="number" step="0.01" name="sem6" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Sem 7 GPA</label>
+        <input type="number" step="0.01" name="sem7" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Sem 8 GPA</label>
+        <input type="number" step="0.01" name="sem8" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Attendance (%)</label>
+        <input type="number" step="0.01" name="attendance" class="form-control" required>
+    </div>
+
+    <div class="mb-4">
+        <label>Behavior Score (1–5)</label>
+        <input type="number" min="1" max="5" name="behavior" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">
+        Save Academic Data
+    </button>
+
+</form>
+
+<a href="/view_students" class="btn btn-link mt-3">← Back</a>
+
+{% endblock %}

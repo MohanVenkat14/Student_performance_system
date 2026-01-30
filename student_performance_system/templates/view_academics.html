@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Academic Details</h3>
+
+{% if data %}
+
+<div class="card p-3 mb-4">
+    <p><b>Roll No:</b> {{ data.roll_no }}</p>
+    <p><b>Name:</b> {{ data.student_name }}</p>
+    <p><b>Class:</b> {{ data.class_section }}</p>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Semester</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Sem 1</td><td>{{ data.sem1_gpa }}</td></tr>
+        <tr><td>Sem 2</td><td>{{ data.sem2_gpa }}</td></tr>
+        <tr><td>Sem 3</td><td>{{ data.sem3_gpa }}</td></tr>
+        <tr><td>Sem 4</td><td>{{ data.sem4_gpa }}</td></tr>
+        <tr><td>Sem 5</td><td>{{ data.sem5_gpa }}</td></tr>
+        <tr><td>Sem 6</td><td>{{ data.sem6_gpa }}</td></tr>
+        <tr><td>Sem 7</td><td>{{ data.sem7_gpa }}</td></tr>
+        <tr><td>Sem 8</td><td>{{ data.sem8_gpa }}</td></tr>
+    </tbody>
+</table>
+
+<div class="mt-3">
+    <p><b>Attendance:</b> {{ data.attendance_percentage }} %</p>
+    <p><b>Behavior Score:</b> {{ data.behavior_score }}</p>
+
+    <p><b>Predicted Risk Level:</b>
+        {% if data.risk_level == 'High' %}
+            <span class="badge bg-danger">High Risk</span>
+        {% elif data.risk_level == 'Medium' %}
+            <span class="badge bg-warning text-dark">Medium Risk</span>
+        {% elif data.risk_level == 'Low' %}
+            <span class="badge bg-success">Low Risk</span>
+        {% else %}
+            <span class="badge bg-secondary">Not Predicted</span>
+        {% endif %}
+    </p>
+</div>
+
+{% else %}
+<div class="alert alert-warning">
+    No academic data available.
+</div>
+{% endif %}
+
+{% endblock %}

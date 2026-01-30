@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Add Student</h3>
+
+<form method="post" class="card p-4 shadow w-50">
+
+    <div class="mb-3">
+        <label>Roll Number</label>
+        <input type="text" name="roll_no" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Student Name</label>
+        <input type="text" name="student_name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Class & Section</label>
+        <input type="text" name="class_section" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <textarea name="address" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Parent Name</label>
+        <input type="text" name="parent_name" class="form-control">
+    </div>
+
+    <div class="mb-4">
+        <label>Parent Contact</label>
+        <input type="text" name="parent_contact" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">
+        Add Student
+    </button>
+
+</form>
+
+<a href="/admin" class="btn btn-link mt-3">← Back</a>
+
+{% endblock %}
